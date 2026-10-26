@@ -62,7 +62,7 @@ Runs on every push and pull request: `yamllint` (1.38.0) over the three env dirs
 
 ## Configuration reference
 
-- **Env files:** copy `<env>/.env.example` to `<env>/.env` and fill in values. Every app variable (service `*_SERVER_PORT`, shared `*_SERVER_DC_PORT`/`*_DC_DNS`/`*_K8S_PORT`/`*_K8S_DNS` endpoint pairs, `*_SENTRY_DSN`, Stripe keys, R2/D1, Resend, CalCom, RapidAPI astrologer key, and the three frontend `_API_DC_URL` URLs) flows into the containers via `environment:`. `${VAR}` interpolation means a missing `.env` breaks `docker compose config` — that is expected, not a bug.
+- **Env files:** copy `<env>/.env.example` to `<env>/.env` and fill in values. Every app variable (service `*_SERVER_PORT`, shared `*_SERVER_DC_PORT`/`*_DC_DNS`/`*_K8S_PORT`/`*_K8S_DNS` endpoint pairs, `*_SENTRY_DSN`, Revolut Pay keys, R2/D1, Resend, CalCom, RapidAPI astrologer key, and the three frontend `_API_DC_URL` URLs) flows into the containers via `environment:`. `${VAR}` interpolation means a missing `.env` breaks `docker compose config` — that is expected, not a bug.
 - **Image tags (`<env>/versions.env`, tracked in git):** the `*_DOCKER_IMAGE_TAG` values are config, not secrets — source of truth in git (4 vars in dev, 8 per-color vars in staging/production). They must be **deleted from Doppler** after a one-time copy, otherwise Doppler silently wins (process env beats `.env` file in compose interpolation; `doppler run` never deletes file vars, it only overlays its own). Local flow:
 
   ```bash
